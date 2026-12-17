@@ -1,0 +1,9 @@
+torch
+torchvision
+numpy
+pillow
+opencv-python
+matplotlib
+pandas
+streamlit>=1.57
+manim
