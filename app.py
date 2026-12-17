@@ -68,7 +68,12 @@ else:
             left, right = st.columns([1.2, 1])
             with left:
                 st.subheader("Input")
-                st.image(image, width="stretch", clamp=True)
+                st.image(
+                    image,
+                    width="stretch",
+                    clamp=True,
+                    alt="Uploaded grayscale image after background normalization",
+                )
             with right:
                 st.subheader("Prediction")
                 st.metric("Recognized number", predicted or "(no digits)")
@@ -81,7 +86,11 @@ else:
                     )
                 if crops:
                     st.write("Localized digits")
-                    st.image(crops, width=90)
+                    st.image(
+                        crops,
+                        width=90,
+                        alt=[f"Localized digit candidate {i + 1}" for i in range(len(crops))],
+                    )
     else:
         st.info("Upload an image containing one or more handwritten digits.")
 
